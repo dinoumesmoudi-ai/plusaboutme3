@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="xxxxxx" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع أنس</title>
+    <!-- تم الاعتماد على خطوط النظام الافتراضية لسرعة وأداء أفضل -->
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-light: #f8f9fa;
+            --card-dark: #1e1e2e;
+            --card-light: #ffffff;
+            --text-dark: #ffffff;
+            --text-light: #2d3436;
+            --btn-bg: #4a69ff;
+            --btn-hover: #3b50cc;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* خطوط نظام نظيفة ومتناسقة */
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            transition: all 0.4s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .site-container {
+            width: 90%; max-width: 800px; background-color: var(--card-dark);
+            border-radius: 25px; padding: 40px; text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); transition: inherit;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .header-buttons { display: flex; gap: 10px; align-items: center; }
+        .action-btn { background-color: rgba(255, 255, 255, 0.1); border: none; padding: 10px 15px; border-radius: 12px; color: inherit; cursor: pointer; font-size: 1.1rem; transition: 0.3s; text-decoration: none; }
+        .action-btn:hover { background-color: var(--btn-bg); color: white; }
+        
+        .profile-pic-container {
+            width: 180px; height: 180px; margin: 0 auto 20px; border-radius: 50%;
+            overflow: hidden; border: 5px solid var(--btn-bg); box-shadow: 0 0 15px rgba(74, 105, 255, 0.5);
+            display: flex; justify-content: center; align-items: center;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        .profile-pic { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        #mainTitle, #subTitle {
+            opacity: 0; animation: fadeInUp 0.6s ease-out forwards;
+            font-family: inherit; /* يرث الخط الجديد من الجسم */
+        }
+        #mainTitle { animation-delay: 0.8s; }
+        #subTitle { animation-delay: 1s; }
+
+        .projects-btn { background-color: var(--btn-bg); color: white; padding: 12px 30px; text-decoration: none; border-radius: 12px; font-weight: bold; display: inline-block; transition: 0.3s; }
+        .projects-btn:hover { transform: scale(1.05); }
+
+        .nav-bar {
+            position: fixed; bottom: 25px; left: 0; right: 0; margin-left: auto; margin-right: auto;
+            width: fit-content; background-color: var(--card-dark); padding: 12px 25px; border-radius: 50px;
+            display: flex; justify-content: center; gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.8s ease-out forwards; animation-delay: 0.2s; opacity: 0;
+        }
+        .nav-item { color: inherit; text-decoration: none; padding: 8px 18px; border-radius: 25px; font-size: 0.95rem; transition: 0.3s; }
+        .nav-item.active, .nav-item:hover { background-color: var(--btn-bg); color: white; }
+         @media (max-width: 600px) {
+            .nav-bar { width: 85%; max-width: unset; } 
+        }
+
+        /* وضع الإضاءة */
+        body.light-mode { background-color: var(--bg-light); color: var(--text-light); }
+        .light-mode .site-container, .light-mode .nav-bar { background-color: var(--card-light); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .light-mode .action-btn { background-color: #eee; color: #333; }
+        .light-mode .action-btn:hover { background-color: var(--btn-bg); color: white; }
+
+    </style>
+</head>
+<body class="">
+
+    <audio id="clickSound" src="https://www.soundjay.com" preload="auto"></audio>
+
+    <div class="site-container">
+        <div class="header">
+            <div class="header-buttons">
+                <button id="mode-toggle" onclick="toggleDarkMode()" class="action-btn">☀️</button>
+                <button id="lang-toggle" onclick="toggleLanguage()" class="action-btn">En</button>
+                <a href="https://x.com" target="_blank" onclick="playSound()" class="action-btn" id="x-link">X</a>
+                <span class="logo-text" style="font-size: 1.5rem;">أنس</span>
+            </div>
+        </div>
+
+        <div class="profile-pic-container">
+             <img src="https://png.pngtree.com" 
+                 alt="صورة أنس الشخصية" 
+                 class="profile-pic"
+                 onerror="this.src='https://via.placeholder.com'">
+        </div>
+
+        <h1 id="mainTitle">مرحباً، اسمي أنس</h1>
+        <p id="subTitle">مطور ألعاب | صانع محتوى | مبرمج</p>
+        
+        <br>
+        <a href="https://anasaintouzaltgamilcom.itch.io" target="_blank" class="projects-btn" id="exploreBtn">مشاهدة أعمالي</a>
+    </div>
+
+    <div class="nav-bar">
+        <a href="#" onclick="playSound()" class="nav-item active" id="navHome">الرئيسية</a>
+        <a href="https://anasaintouzaltgamilcom.itch.io" target="_blank" onclick="playSound()" class="nav-item" id="navProjects">مشاريعي</a>
+        <a href="https://www.youtube.com" target="_blank" onclick="playSound()" class="nav-item" id="navChannel">قناتي</a>
+    </div>
+
+    <script>
+        function playSound() {
+            const audio = document.getElementById('clickSound');
+            audio.currentTime = 0;
+            audio.play().catch(e => console.log("Sound error: User must interact first"));
+        }
+
+        function toggleDarkMode() {
+            playSound();
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('mode-toggle').textContent = isLight ? '🌙' : '☀️';
+        }
+
+        function toggleLanguage() {
+            playSound();
+            const htmlTag = document.documentElement;
+            const isArabic = htmlTag.lang === 'ar';
+            
+            if (isArabic) {
+                htmlTag.lang = 'en'; htmlTag.dir = 'ltr'; 
+                updateText('Hello, I\'m Anas', 'Game Developer | Content Creator | Programmer', 'View My Projects', 'Home', 'Projects', 'My Channel', 'Ar', 'X');
+            } else {
+                htmlTag.lang = 'ar'; htmlTag.dir = 'rtl'; 
+                updateText('مرحباً، اسمي أنس', 'مطور ألعاب | صانع محتوى | مبرمج', 'مشاهدة أعمالي', 'الرئيسية', 'مشاريعي', 'قناتي', 'En', 'X');
+            }
+        }
+
+        function updateText(title, sub, btn, nav1, nav2, nav3, langBtn, xBtnText) {
+            document.getElementById('mainTitle').textContent = title;
+            document.getElementById('subTitle').textContent = sub;
+            document.getElementById('exploreBtn').textContent = btn;
+            document.getElementById('navHome').textContent = nav1;
+            document.getElementById('navProjects').textContent = nav2;
+            document.getElementById('navChannel').textContent = nav3;
+            document.getElementById('lang-toggle').textContent = langBtn;
+            document.getElementById('x-link').textContent = xBtnText;
+        }
+    </script>
+</body>
+</html>
+
